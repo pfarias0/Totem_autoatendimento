@@ -34,15 +34,26 @@ router.post("/pedidos", async (req, res) => {
 
         const { numero_mesa, id_usuario, produtos } = req.body;
 
+        const resultadoUsuario = await pool.request()   //Para verificar se o usuario existe
+        .input("id_usuario", sql.Int, id_usuario)
+        .query(`
+            SELECT id
+            FROM usuarios
+            WHERE id = @id_usuario
+        `);
+
+const usuarioExiste = resultadoUsuario.recordset.length > 0;
+
         if (
             !Number.isInteger(numero_mesa) ||
             !Number.isInteger(id_usuario) ||
             !Array.isArray(produtos) ||
+            !usuarioExiste ||
             produtos.length === 0
-        ) {
-            return res.status(400).json({
-                erro: "Dados do pedido inválidos"
-            });
+            ) {
+                return res.status(400).json({
+                    erro: "Dados do pedido inválidos"
+                });
         }
 
         for (const item of produtos) {
@@ -144,7 +155,12 @@ router.post("/pedidos", async (req, res) => {
     } catch (erro) {
 
         if (iniciou) {
-            await transaction.rollback();
+            try{
+                await transaction.rollback();
+            }
+            catch (erroRollback){
+                console.log("Erro ao desfazer transação:", erroRollback);
+            }
         }
 
         console.log(erro);
@@ -155,4 +171,96 @@ router.post("/pedidos", async (req, res) => {
     }
 });
 
+
+// BUSCAR TODOS OS PEDIDOS
+router.get("/pedidos", async (req, res) => {
+    try {
+        await poolConnect;
+
+        // Buscar pedidos
+        const resultadoPedidos = await pool.request().query(`
+            SELECT
+                id,
+                valor_total,
+                numero_mesa,
+                status,
+                hora,
+                id_usuario
+            FROM Pedidos
+            ORDER BY id DESC
+        `);
+
+        const pedidos = resultadoPedidos.recordset;
+
+        // Buscar produtos de cada pedido
+        for (const pedido of pedidos) {
+
+            const resultadoProdutos = await pool.request()
+                .input("id_pedido", sql.Int, pedido.id)
+                .query(`
+                    SELECT
+                        p.nome,
+                        pp.quantidade,
+                        pp.valor_unitario
+                    FROM Produtos_Pedidos pp
+                    INNER JOIN Produtos p
+                        ON p.id = pp.id_produto
+                    WHERE pp.id_pedido = @id_pedido
+                `);
+
+            pedido.produtos = resultadoProdutos.recordset;
+        }
+
+        res.json(pedidos);
+
+    } catch (erro) {
+        console.log(erro);
+
+        res.status(500).json({
+            erro: "Erro ao buscar pedidos"
+        });
+    }
+});
+
+
+
 module.exports = router;
+
+
+// CADASTRAR USUÁRIO
+router.post("/usuarios", async (req, res) => {
+
+    try {
+        const { nome, cpf, cargo, email, senha } = req.body;
+
+        if (!nome || !cpf || !cargo || !email || !senha) {
+            return res.status(400).json({
+                mensagem: "Preencha todos os campos!"
+            });
+        }
+
+        // Inserir no banco
+        await pool.request()
+            .input("nome", sql.VarChar, nome)
+            .input("cpf", sql.VarChar, cpf)
+            .input("cargo", sql.VarChar, cargo)
+            .input("email", sql.VarChar, email)
+            .input("senha", sql.VarChar, senha)
+            .query(`
+                INSERT INTO usuarios (nome, cpf, cargo, email, senha)
+                VALUES (@nome, @cpf, @cargo, @email, @senha)
+            `);
+
+        res.status(201).json({
+            mensagem: "Usuário cadastrado com sucesso!"
+        });
+
+    } catch (erro) {
+        console.log(erro);
+
+        res.status(500).json({
+            mensagem: "Erro ao cadastrar usuário."
+        });
+    }
+
+});

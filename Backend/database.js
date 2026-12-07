@@ -18,7 +18,7 @@ const pool = new sql.ConnectionPool(config);
 const poolConnect = pool.connect();
 
 poolConnect
-    .then(() => console.log("Banco conectado com sucesso!"))
+    .then(() => console.log("Banco conectado com sucesso!"))  //mensagem que vem como res do db
     .catch(erro => console.log("Erro na conexão:", erro));
 
 module.exports = {

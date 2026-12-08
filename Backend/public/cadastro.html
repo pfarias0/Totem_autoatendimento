@@ -1,20 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
 <body>
+    <style>
+        .container{
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
 
+        input, select, button{
+            padding: 10px;
+            margin: 6px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        h4{
+            font-size: 20px;
+            text-align: center;
+        }
+
+    </style>
     <form id="formulario">
-        <div style="
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 16px;
-            min-height: 100vh;">
+        <div class="container">
 
         <h4>Digite seu nome:</h4>
         <input type="text" id="nome" placeholder="Nome">
@@ -27,7 +42,7 @@
         <h4>Digite sua senha</h4>
         <input type="password" id="senha" placeholder="Senha">
         <br>
-        <button type="submit">ENVIAR</button>
+        <button type="submit" style="background-color: #198754; color: white; border: 0px; border-radius: 5px;;">ENVIAR</button>
 
         </div>
 

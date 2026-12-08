@@ -1,97 +1,31 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Cadastro de Pedidos</title>
-    
-    <script src="script.js" defer></script>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f2f2f2;
-            padding: 30px;
-        }
-
-        .container {
-            background: white;
-            max-width: 600px;
-            margin: auto;
-            padding: 25px;
-            border-radius: 10px;
-        }
-
-        input, select, button {
-            padding: 10px;
-            margin: 6px 0;
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        button {
-            background: #198754;
-            color: white;
-            border: none;
-            cursor: pointer;
-            border-radius: 5px;
-        }
-
-        li {
-            padding: 8px;
-        }
-
-        .total {
-            font-size: 22px;
-            font-weight: bold;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
 </head>
 
+<style>
+    .container{
+       display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    button{
+        width: 80px;
+    }
+</style>
+
+
 <body>
+    <h1>Página inicial</h1>
 
-<div class="container">
-
-    <h1>Novo Pedido</h1>
-
-    <label>Número da mesa:</label>
-    <input type="number" id="mesa" min="1">
-
-    <label>ID do usuário:</label>
-    <input type="number" id="usuario" min="1">
-
-    <hr>
-
-    <h3>Produtos</h3>
-
-    <select id="produto">
-        <option value="">Carregando produtos...</option>
-    </select>
-
-    <input type="number" id="quantidade"
-           value="1" min="1">
-
-    <button onclick="adicionarProduto()">
-        Adicionar produto
-    </button>
-
-    <hr>
-
-    <h3>Pedido atual</h3>
-
-    <ul id="lista"></ul>
-
-    <p class="total">
-        Total: R$ <span id="total">0.00</span>
-    </p>
-
-    <button onclick="finalizarPedido()">
-        Finalizar pedido
-    </button>
-
-    <p id="mensagem"></p>
-
-</div>
-
+    <div class="container">
+        <button>Pedidos</button>
+        <button>Cadastro</button>
+        <button>Admin</button>
+    </div>
 </body>
 </html>

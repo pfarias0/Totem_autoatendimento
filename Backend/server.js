@@ -14,12 +14,26 @@ app.get("/teste", (req, res) => {
     res.send("Servidor funcionando!");
 });
 
+const loginRoutes = require("./routes/login");
+
+app.use("/api", loginRoutes);
+
+
+
 app.get("/admin", (req,res) => {
     res.sendFile(__dirname + "/public/admin.html")
 });
 
 app.get("/cadastro", (req,res) =>{
     res.sendFile(__dirname + "/public/cadastro.html")
+})
+
+app.get("/pedidos", (req,res) =>{
+    res.sendFile(__dirname + "/public/pedidos.html")
+})
+
+app.get("/login", (req,res) =>{
+    res.sendFile(__dirname + "/public/login.html")
 })
 
 poolConnect //conexão com o banco

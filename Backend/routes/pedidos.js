@@ -189,7 +189,6 @@ router.get("/pedidos", async (req, res) => {
             FROM Pedidos
             ORDER BY id DESC
         `);
-
         const pedidos = resultadoPedidos.recordset;
 
         // Buscar produtos de cada pedido
@@ -229,7 +228,8 @@ module.exports = router;
 
 // CADASTRAR USUÁRIO
 router.post("/usuarios", async (req, res) => {
-
+    
+    //tentativa de cadastrar um usuário no banco de dados
     try {
         const { nome, cpf, cargo, email, senha } = req.body;
 

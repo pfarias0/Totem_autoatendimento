@@ -9,7 +9,7 @@ router.post("/login", async (req, res) => {
 
     try {
         await poolConnect;
-
+  
         const resultado = await pool.request()
             .input("email", sql.VarChar, login)
             .query(`
